@@ -1,0 +1,21 @@
+name: Build PedReact
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar proyecto
+        run: |
+          mkdir -p build/jni
+          cp main.cpp Android.mk Application.mk build/jni/
+          git clone --depth 1 https://github.com/RusJJ/AndroidModLoader.git aml
+          cp -r aml/mod build/jni/mod
+      - name: Compilar
+        run: |
+          cd build
+          $ANDROID_NDK_LATEST_HOME/ndk-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libPedReact
+          path: build/libs/armeabi-v7a/libPedReact.so
