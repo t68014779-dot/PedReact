@@ -3,6 +3,7 @@
 // ATENCION: todo lo marcado con [VERIFICAR] no esta probado.
 #include <mod/amlmod.h>
 #include <mod/logger.h>
+#include <mod/config.h>
 #include <unordered_map>
 #include <cstdlib>
 #include <cmath>
@@ -132,7 +133,7 @@ extern "C" void OnModLoad()
     if (!hGTASA) { logger->Error("PedReact: no se encontro libGTASA.so"); return; }
 
     // [VERIFICAR] simbolo exacto
-    void* target = aml->GetSym(hGTASA,
+    void* target = (void*)aml->GetSym(hGTASA,
         "_ZN25CPedDamageResponseCalculator21ComputeDamageResponseEP4CPedR18CPedDamageResponseb");
     if (!target) { logger->Error("PedReact: simbolo ComputeDamageResponse NO encontrado"); return; }
 
